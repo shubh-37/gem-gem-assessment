@@ -4,9 +4,11 @@
       <aside class="lg:col-span-1 space-y-8">
         <div>
           <h3 class="text-xl font-semibold mb-4">Stone *</h3>
-          <p>If your item has a diamond or gemstone, this is the place to define it!</p>
-          <h5>Tips:</h5>
-          <ul>
+          <p class="text-gray-500 text-sm mb-4">
+            If your item has a diamond or gemstone, this is the place to define it!
+          </p>
+          <h5 class="font-semibold text-sm mb-4">Tips:</h5>
+          <ul class="list-disc list-inside text-gray-500 text-sm mb-4">
             <li>If your item has multiple stones, first define the primary stone and then the secondary stones</li>
           </ul>
         </div>
@@ -121,9 +123,11 @@
       <p v-if="isValidForSubmission" class="lg:col-span-2 text-red-500 text-sm">Please add at least one stone.</p>
     </div>
     <footer class="fixed bottom-0 w-full left-0 bg-gray-100 p-4 border-t">
-      <button class="bg-black text-white px-4 py-2 rounded-3xl border flex items-center gap-2" @click="submit">
-        Submit
-      </button>
+      <div class="flex justify-end">
+        <button class="bg-black text-white px-4 py-2 rounded-3xl border flex items-center gap-2" @click="submit">
+          Submit
+        </button>
+      </div>
     </footer>
   </div>
 </template>
@@ -178,7 +182,6 @@ export default defineComponent({
     },
     saveDiamond(event) {
       if (this.diamondFormData) {
-        console.log(this.diamondFormData);
         const data = new FormData(event.target);
         const diamond = {
           id: this.diamondFormData.id,
@@ -187,10 +190,8 @@ export default defineComponent({
           shape: data.get('shape'),
           carat: data.get('carat')
         };
-        console.log(diamond);
         this.localDiamonds = this.localDiamonds.map((d) => {
           if (d.id === this.diamondFormData.id) {
-            console.log('Match found');
             return diamond;
           }
           return d;
