@@ -120,7 +120,9 @@
         </section>
         <form v-show="isGemstoneFormOpen"></form>
       </main>
-      <p v-if="isValidForSubmission" class="lg:col-span-2 text-red-500 text-sm">Please add at least one stone.</p>
+      <p v-if="isValidForSubmission" class="lg:col-span-2 lg:col-start-2 text-red-500 text-sm">
+        Please add at least one stone.
+      </p>
     </div>
     <footer class="fixed bottom-0 w-full left-0 bg-gray-100 p-4 border-t">
       <div class="flex justify-end">
